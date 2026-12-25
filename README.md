@@ -1,6 +1,6 @@
 # 🎨 Nano Banana 3 Pixel Character Craft **V2** (`nb3-pixel-character-craft`)
 
-> **V2 (`v2.0.1`) — Now Supporting 3 Camera Perspectives: Isometric 8-Dir (`iso8`) · Top-Down 4-Dir (`topdown4`) · 🆕 2D Side-Scroller Chibi (`side2`, MapleStory Style)!**  
+> **V2 (`v2.0.2`) — Now Supporting 3 Camera Perspectives: Isometric 8-Dir (`iso8`) · Top-Down 4-Dir (`topdown4`) · 🆕 2D Side-Scroller Chibi (`side2`, MapleStory Style)!**<br>
 > **Pick a Studio Style Starter → Restyle into Your Character in Nano Banana 3 → Stamp onto 100% Clean-Room CC0 2-Bone IK Mannequins → Native-Pitch Extract & Auto-Mirror into a Game-Ready Sprite Sheet for Godot 4 / Unity / Phaser 3 / RPG Maker.**  
 > **V2 重磅升级：新增「2D 横版萌系视角（`side2` / 冒险岛风格）」——头身解耦 + 1px 对称轻弹步态 + 原生像素步距自动提取器，只需 1 次 1×4 生图即可自动镜像出左右双向完整行走动画！**
 
@@ -152,14 +152,16 @@ Make towns, teahouses, taverns, and classrooms feel genuinely alive without draw
 
 ## 🚀 Installation / 安装为 Agent Skill
 
+This fork packages [Cayden Tan’s upstream v2.0.1](https://github.com/cayden970207/nb3-pixel-character-craft/tree/v2.0.1). The commands below pin the imisshoenn release. Choose one location.
+
 Works with **Antigravity**, **Claude Code**, **Cursor**, **Codex**, or standalone CLI + Gemini/Flow web!
 
 ```bash
 # Antigravity (global — one-line install)
-git clone https://github.com/cayden970207/nb3-pixel-character-craft.git ~/.gemini/config/skills/nb3-pixel-character-craft
+git clone --branch v2.0.2 --depth 1 https://github.com/imisshoenn/nb3-pixel-character-craft.git ~/.gemini/config/skills/nb3-pixel-character-craft
 
 # Or project-local (.agents/skills/ — works across Antigravity / Claude Code / Cursor / Codex)
-git clone https://github.com/cayden970207/nb3-pixel-character-craft.git ./.agents/skills/nb3-pixel-character-craft
+git clone --branch v2.0.2 --depth 1 https://github.com/imisshoenn/nb3-pixel-character-craft.git ./.agents/skills/nb3-pixel-character-craft
 ```
 
 ---
