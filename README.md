@@ -62,16 +62,16 @@ Use `side_chibi_64` for the side view. The other two views support `chibi_32`, `
   <img src="samples/gifs/demo_iso8_compass_walk.gif" width="580" alt="Eight isometric directions arranged around a compass">
 </p>
 
-<p align="center">
-  <img src="samples/gifs/demo_side2_trio_showcase.gif" width="680" alt="Three side-view characters sharing a walk cycle">
-</p>
-
 ## Make your own character
 
-1. **Choose a reference.** Browse the starter gallery below or use your own character. Keep one approved image as the reference for every direction.
+1. **Choose a reference.** Open the sprite gallery below or use your own character. Keep one approved image as the reference for every direction.
 2. **Try one direction.** Pair the reference with a [pose card](mannequins/) and the matching [prompt](references/prompt-templates.md). Use a 1 × 4 card for side views or a 2 × 4 card for an eight-frame cycle.
 3. **Check the loop.** Extract the strip and look for moving outlines, sliding feet or leftover magenta. Fix the first direction before spending time on the others.
 4. **Assemble and import.** Check asymmetric details such as weapons and lettering after mirroring. The [import guide](references/engine-import-guide.md) covers Godot, Unity, Phaser and RPG Maker.
+
+<p align="center">
+  <img src="samples/gifs/demo_side2_trio_showcase.gif" width="680" alt="Three side-view characters sharing a walk cycle">
+</p>
 
 <details>
 <summary>Extract and mirror a four-frame side view</summary>
@@ -95,7 +95,7 @@ uv run --with pillow --with numpy python3 tools/assemble_sheet.py \
   --emit-meta
 ```
 
-The result is a 256 × 128 sheet. Compare it with the side-view breakdown below. For additional poses, see the [idle, run and jump cards](mannequins/side_chibi_64/side2/cards/).
+The result is a 256 × 128 sheet. Compare it with the side-view breakdown in the sprite gallery. For additional poses, see the [idle, run and jump cards](mannequins/side_chibi_64/side2/cards/).
 
 </details>
 
@@ -107,7 +107,8 @@ The [action catalogue](mannequins/actions/ACTIONS_CATALOG.json) includes 14 shor
   <img src="samples/gifs/demo_universal_actions.gif" width="650" alt="Gestures, conversations and seated actions">
 </p>
 
-## Sprite gallery
+<details>
+<summary>Sprite gallery · Starters, frame breakdowns and finished animations</summary>
 
 Compare the starter designs with the finished walk cycles, then use the frame breakdowns to check how the poses change.
 
@@ -150,6 +151,8 @@ Compare the starter designs with the finished walk cycles, then use the frame br
 <p align="center">
   <img src="samples/xianxia_showcase/showcase_xianxia_studio64_display.png" width="820" alt="Xianxia character poses and action examples">
 </p>
+
+</details>
 
 ## Install as an agent skill
 
