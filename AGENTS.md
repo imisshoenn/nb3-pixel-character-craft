@@ -4,7 +4,7 @@
 
 Read direction order and frame counts from the sample metadata. Keep the same pose when changing character or direction. Check the foot position and use nearest-neighbour scaling. Use the bundled CC0 samples for public examples.
 
-The [interactive example](https://imisshoenn.com/projects/nb3-pixel-character-craft/#demo) lives in the personal blog. Keep its description and link in sync with this project. Preserve README badges and centre each logo or screenshot in its own paragraph.
+Preserve README badges and centre each logo or screenshot in its own paragraph.
 
 ## Interaction and accessibility
 
