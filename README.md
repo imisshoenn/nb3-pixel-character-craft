@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://imisshoenn.com/projects/nb3-pixel-character-craft/#demo">Play a walk cycle</a> &nbsp;·&nbsp;
   <a href="#assemble-a-sample">Try a sample</a> &nbsp;·&nbsp;
   <a href="SKILL.md">Agent guide</a> &nbsp;·&nbsp;
   <a href="references/prompt-templates.md">Prompts</a> &nbsp;·&nbsp;
