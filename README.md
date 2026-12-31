@@ -5,7 +5,14 @@
 <h1 align="center">Nano Banana 3 Pixel Character Craft</h1>
 
 <p align="center">
-  Turn a character reference into a directional sprite sheet with pose cards, Python tools and a browser preview.
+  Build a sprite sheet from a character reference and preview the walk cycle before importing it into your game.
+</p>
+
+<p align="center">
+  <a href="https://github.com/imisshoenn/nb3-pixel-character-craft/releases/latest"><img src="https://img.shields.io/github/v/release/imisshoenn/nb3-pixel-character-craft?style=flat-square&amp;label=release" alt="Latest GitHub release"></a>
+  <a href="tools/"><img src="https://img.shields.io/badge/Python-3-306998?style=flat-square" alt="Python 3"></a>
+  <a href="#choose-a-perspective"><img src="https://img.shields.io/badge/views-2%20%C2%B7%204%20%C2%B7%208%20directions-6941a5?style=flat-square" alt="views 2 · 4 · 8 directions"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2B%20CC0-40754c?style=flat-square" alt="license MIT + CC0"></a>
 </p>
 
 <p align="center">
@@ -16,12 +23,12 @@
 </p>
 
 <p align="center">
-  <img src="samples/gifs/demo_side2_trio_showcase.gif" width="680" alt="Three characters walking in place with the same side-view gait">
+  <img src="samples/gifs/demo_topdown4_playable.gif" width="640" alt="A top-down character turning and walking in the courtyard">
 </p>
 
 ## Assemble a sample
 
-Start with the [bundled walk cycle](samples/topdown4/). You can assemble it locally without an image model or API key. From the repository root, use [uv](https://docs.astral.sh/uv/) to run the Python tool.
+The [sample](samples/topdown4/) includes three directions. The assembler mirrors the east-facing frames to make the fourth. Run this from the repository root with [uv](https://docs.astral.sh/uv/). No image model or API key is needed for this example.
 
 ```sh
 uv run --with pillow --with numpy python3 tools/assemble_sheet.py \
@@ -33,17 +40,13 @@ uv run --with pillow --with numpy python3 tools/assemble_sheet.py \
   --emit-meta
 ```
 
-Open `out/walk.png`. The 512 × 256 sheet has eight 64 × 64 frames per row. Read the rows from top to bottom as south, east, north and west. The assembler mirrors east to make west and writes timing and quality checks to `out/walk.meta.json`.
+Open `out/walk.png`. The 512 × 256 sheet has eight 64 × 64 frames per row. Read the rows from top to bottom as south, east, north and west. Find timing and quality checks in `out/walk.meta.json`.
 
 To explore the included examples, run the following command and open the [local viewer](http://127.0.0.1:8899/viewer/). Use WASD in the courtyard to check how a character turns.
 
 ```sh
 python3 -m http.server 8899 --bind 127.0.0.1
 ```
-
-<p align="center">
-  <img src="samples/gifs/demo_topdown4_playable.gif" width="640" alt="Top-down character walking through the courtyard">
-</p>
 
 ## Choose a perspective
 
@@ -59,12 +62,19 @@ Use `side_chibi_64` for the side view. The other two views support `chibi_32`, `
   <img src="samples/gifs/demo_iso8_compass_walk.gif" width="580" alt="Eight isometric directions arranged around a compass">
 </p>
 
+<p align="center">
+  <img src="samples/gifs/demo_side2_trio_showcase.gif" width="680" alt="Three side-view characters sharing a walk cycle">
+</p>
+
 ## Make your own character
 
-1. **Choose a reference.** Browse the [starter gallery](starters/showcase_style_starters_4x3.png) or use your own character. Keep one approved image as the reference for every direction.
+1. **Choose a reference.** Browse the starter gallery below or use your own character. Keep one approved image as the reference for every direction.
 2. **Try one direction.** Pair the reference with a [pose card](mannequins/) and the matching [prompt](references/prompt-templates.md). Use a 1 × 4 card for side views or a 2 × 4 card for an eight-frame cycle.
 3. **Check the loop.** Extract the strip and look for moving outlines, sliding feet or leftover magenta. Fix the first direction before spending time on the others.
 4. **Assemble and import.** Check asymmetric details such as weapons and lettering after mirroring. The [import guide](references/engine-import-guide.md) covers Godot, Unity, Phaser and RPG Maker.
+
+<details>
+<summary>Extract and mirror a four-frame side view</summary>
 
 ### Side-view example
 
@@ -85,26 +95,61 @@ uv run --with pillow --with numpy python3 tools/assemble_sheet.py \
   --emit-meta
 ```
 
-The result is a 256 × 128 sheet. Compare it with the [side-view breakdown](samples/side2/showcase_side2_trio.png). For additional poses, see the [idle, run and jump cards](mannequins/side_chibi_64/side2/cards/).
+The result is a 256 × 128 sheet. Compare it with the side-view breakdown below. For additional poses, see the [idle, run and jump cards](mannequins/side_chibi_64/side2/cards/).
+
+</details>
 
 ### Everyday actions
 
 The [action catalogue](mannequins/actions/ACTIONS_CATALOG.json) includes 14 short loops for `studio_64`. Check `propScope` before drawing a prop. A tea cup moves with the hand, while the table belongs in the scene.
 
 <p align="center">
-  <img src="samples/gifs/demo_universal_actions.gif" width="650" alt="Examples of gestures, conversation and seated actions">
+  <img src="samples/gifs/demo_universal_actions.gif" width="650" alt="Gestures, conversations and seated actions">
 </p>
 
-<details>
-<summary>More examples and frame breakdowns</summary>
+## Sprite gallery
 
-- [Compare the four body sizes](samples/gifs/demo_4_archetypes_ik_walk.gif)
-- [Inspect the side-view poses](samples/gifs/demo_side2_mannequin_cycles.gif)
-- [Follow a cyberpunk restyle](samples/restyle_case_cyberpunk/showcase_cyberpunk_restyle_story.png) and [watch the finished loop](samples/gifs/demo_restyle_cyberpunk_walk.gif)
-- [Compare top-down sheets](samples/topdown4/showcase_topdown4_poster.png)
-- [See the Xianxia action poses](samples/xianxia_showcase/showcase_xianxia_studio64_display.png)
+Compare the starter designs with the finished walk cycles, then use the frame breakdowns to check how the poses change.
 
-</details>
+### Starters and body sizes
+
+<p align="center">
+  <img src="starters/showcase_style_starters_4x3.png" width="820" alt="Four starter sizes in three art styles">
+</p>
+
+<p align="center">
+  <img src="samples/gifs/demo_4_archetypes_ik_walk.gif" width="650" alt="Mannequins and finished walk cycles at four sizes">
+</p>
+
+### Side-view frames
+
+<p align="center">
+  <img src="samples/gifs/demo_side2_mannequin_cycles.gif" width="650" alt="Idle, walk, run and jump cycles for the side-view mannequin">
+</p>
+
+<p align="center">
+  <img src="samples/side2/showcase_side2_trio.png" width="820" alt="Three side-view walks broken down frame by frame">
+</p>
+
+### Cyberpunk restyle
+
+<p align="center">
+  <img src="samples/restyle_case_cyberpunk/showcase_cyberpunk_restyle_story.png" width="820" alt="From the original starter to a cyberpunk character">
+</p>
+
+<p align="center">
+  <img src="samples/gifs/demo_restyle_cyberpunk_walk.gif" width="650" alt="Finished cyberpunk walk cycle">
+</p>
+
+### Top-down sheets and Xianxia poses
+
+<p align="center">
+  <img src="samples/topdown4/showcase_topdown4_poster.png" width="820" alt="Four-direction walk sheets for the top-down examples">
+</p>
+
+<p align="center">
+  <img src="samples/xianxia_showcase/showcase_xianxia_studio64_display.png" width="820" alt="Xianxia character poses and action examples">
+</p>
 
 ## Install as an agent skill
 
